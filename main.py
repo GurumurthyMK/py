@@ -39,7 +39,7 @@ posts: list[dict] = [
 
 
 # HTML routes
-@app.get("/posts/{post_id}")
+@app.get("/posts/{post_id}", include_in_schema=False)
 def post_page(post_id: int, request: Request):
     for post in posts:
         if post.get("id") == post_id:
@@ -50,8 +50,8 @@ def post_page(post_id: int, request: Request):
     raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Post not found")
 
 
-@app.get("/", name="home")
-@app.get("/posts", name="posts")
+@app.get("/", name="home", include_in_schema=False)
+@app.get("/posts", name="posts", include_in_schema=False)
 def home(request: Request):
     return templates.TemplateResponse(
         request, "home.html", {"posts": posts, "title": "Home"}
@@ -59,7 +59,7 @@ def home(request: Request):
 
 
 # API routes
-@app.get("/api/posts/{post_id}", include_in_schema=False)
+@app.get("/api/posts/{post_id}")
 def get_posts(post_id: int):
     for post in posts:
         if post.get("id") == post_id:
